@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Downloader</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>YT Downloader</h1>
+      <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">🌓</button>
+    </header>
+
+    <div class="disclaimer-banner">
+      <p><strong>Educational Purpose Only:</strong> This software is created for educational purposes. Downloading copyrighted content without permission may violate platform terms.</p>
+    </div>
+
+    <main>
+      <section class="input-section card">
+        <div class="input-group">
+          <input type="text" id="url-input" placeholder="Paste YouTube URL here..." autocomplete="off">
+          <button id="fetch-btn" class="primary-btn">Fetch Info</button>
+        </div>
+        <div id="error-message" class="error-text hidden"></div>
+      </section>
+
+      <div id="loading-spinner" class="spinner-container hidden">
+        <div class="spinner"></div>
+        <p>Fetching video information...</p>
+      </div>
+
+      <section id="video-info" class="video-info-section card hidden">
+        <div class="info-header">
+          <img id="video-thumbnail" src="" alt="Thumbnail">
+          <div class="info-details">
+            <h2 id="video-title">Video Title</h2>
+            <div class="format-selection">
+              <label for="format-select">Select Quality:</label>
+              <select id="format-select"></select>
+            </div>
+            <div class="folder-selection">
+              <button id="folder-btn" class="secondary-btn">Select Folder</button>
+              <span id="folder-path" class="path-text">No folder selected</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="download-controls">
+          <button id="download-btn" class="primary-btn" disabled>Download</button>
+        </div>
+
+        <div id="download-progress-container" class="progress-container hidden">
+          <div class="progress-bar-bg">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-stats">
+            <span id="progress-percentage">0%</span>
+            <span id="progress-speed">-- MiB/s</span>
+            <span id="progress-eta">ETA --:--</span>
+          </div>
+          <div class="download-actions">
+            <button id="pause-btn" class="action-btn hidden">Pause</button>
+            <button id="resume-btn" class="action-btn hidden">Resume</button>
+            <button id="cancel-btn" class="action-btn cancel hidden">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section card">
+        <div class="history-header">
+          <h3>Download History</h3>
+          <button id="clear-history-btn" class="text-btn">Clear All</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <!-- History items will be inserted here -->
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
